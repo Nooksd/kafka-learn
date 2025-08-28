@@ -9,7 +9,10 @@ const consumer = kafka.consumer({ groupId: "outbox-group" });
 
 const run = async () => {
   await consumer.connect();
-  await consumer.subscribe({ topic: "outboxdb.outbox", fromBeginning: true });
+  await consumer.subscribe({
+    topic: "outboxdb.outboxdb.outboxes",
+    fromBeginning: true,
+  });
 
   await consumer.run({
     eachMessage: async ({ topic, partition, message }) => {

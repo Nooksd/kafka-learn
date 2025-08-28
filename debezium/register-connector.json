@@ -8,13 +8,19 @@
     "database.user": "root",
     "database.password": "root",
     "database.server.id": "184054",
-    "database.server.name": "outboxdb",
-    "table.include.list": "outboxdb.outbox",
-    "database.history.kafka.bootstrap.servers": "kafka:9092",
-    "database.history.kafka.topic": "dbhistory.outbox",
+    "topic.prefix": "outboxdb",
+    "table.include.list": "outboxdb.outboxes",
+    "schema.history.internal.kafka.bootstrap.servers": "kafka:9092",
+    "schema.history.internal.kafka.topic": "dbhistory.outboxes",
+    "schema.history.internal.store.only.captured.tables.ddl": "true",
     "transforms": "unwrap",
     "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
-    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
-    "value.converter": "org.apache.kafka.connect.storage.StringConverter"
+    "transforms.unwrap.drop.tombstones": "false",
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "false",
+    "value.converter.schemas.enable": "false",
+    "include.schema.changes": "false",
+    "snapshot.mode": "initial"
   }
 }

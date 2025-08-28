@@ -1,9 +1,10 @@
-CREATE TABLE IF NOT EXISTS outbox (
-  id VARCHAR(36) PRIMARY KEY,
-  message TEXT NOT NULL,
-  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+-- Criar usuário e conceder permissões para conexões remotas
+CREATE USER IF NOT EXISTS 'user'@'%' IDENTIFIED BY 'password';
+GRANT ALL PRIVILEGES ON outboxdb.* TO 'user'@'%';
 
--- Garantir que o MySQL esteja configurado para CDC
-SET GLOBAL binlog_format = 'ROW';
-SET GLOBAL binlog_row_image = 'FULL';
+-- Permitir que o root conecte de qualquer IP (útil para debug)
+CREATE USER IF NOT EXISTS 'root'@'%' IDENTIFIED BY 'root';
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' WITH GRANT OPTION;
+
+-- Aplicar as mudanças
+FLUSH PRIVILEGES;
